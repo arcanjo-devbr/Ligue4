@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+actor Humano
+rectangle "Órbita 4 para Android" {
+  usecase "UC01\nIniciar partida" as iniciar
+  usecase "UC02\nConsultar o placar" as placar
+  usecase "UC03\nJogar contra a CPU" as jogar
+  usecase "UC04\nJogar novamente" as nova
+}
+Humano -- iniciar
+Humano -- placar
+Humano -- jogar
+Humano -- nova
+nova ..> iniciar : <<include>>
+@enduml

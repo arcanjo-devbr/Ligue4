@@ -1,0 +1,30 @@
+# Gradle, Java e IntelliJ IDEA
+.gradle/
+build/
+out/
+*.class
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Caminho local do Android SDK
+local.properties
+
+# Chaves de assinatura e configurações privadas
+*.jks
+*.keystore
+*.p12
+keystore.properties
+key.properties
+signing.properties
+
+# Pacotes gerados e registros locais
+*.apk
+*.apks
+*.aab
+*.apk.idsig
+*.log
+
+# APK de demonstração citado no README
+!/apk/Orbita4.apk

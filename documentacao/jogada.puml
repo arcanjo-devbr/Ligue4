@@ -1,0 +1,21 @@
+@startuml
+participant MainActivity as app
+participant ProxyPartida as proxy
+participant Partida as jogo
+participant Arbitro as regras
+app -> proxy : jogar(cor, coluna)
+alt jogada recusada
+ proxy --> app : motivo da recusa
+else jogada aceita
+ proxy -> jogo : jogar(cor, coluna)
+ jogo -> jogo : ocupar a casa livre mais baixa
+ jogo -> regras : atualizar(casa)
+ regras -> regras : reduzir casas livres e avaliar eixos
+ regras --> jogo : estado atualizado
+ jogo -> jogo : contabilizar vitória e publicar Visao
+ jogo -> app : atualizar(visao)
+ app -> app : salvar e redesenhar
+ jogo --> proxy : ACEITA
+ proxy --> app : ACEITA
+end
+@enduml

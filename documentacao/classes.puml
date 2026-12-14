@@ -1,0 +1,85 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty fields
+hide empty methods
+interface Jogo {
+  +ver() : Visao
+  +jogar(cor : Cor, coluna : int) : Resultado
+  +novaPartida() : Resultado
+  +observar(o : Observador<Visao>)
+  +remover(o : Observador<Visao>)
+}
+interface "Observador<T>" as Observador {
+  +atualizar(evento : T)
+}
+class MainActivity
+class ProxyPartida <<Proxy>>
+class Partida {
+  -{static} atual : Visao
+  +{static} situacao() : Situacao
+  +{static} casasLivres() : int
+  -publicar()
+}
+class Arbitro {
+  ~livres : int
+  ~situacao : Situacao
+  +atualizar(jogada : Casa)
+}
+class Tabuleiro {
+  +{static} COLUNAS : int = 7
+  +{static} LINHAS : int = 6
+  +{static} TOTAL : int = 42
+  +casa(l : int, c : int) : Casa
+}
+class Linha {
+  +casa(coluna : int) : Casa
+}
+class Coluna {
+  +proximaLivre() : Casa
+}
+class Casa {
+  +linha : int
+  +coluna : int
+  +livre() : boolean
+  ~marcar(cor : Cor)
+}
+class Ficha <<Flyweight>> {
+  +cor : Cor
+  -Ficha(cor : Cor)
+  +{static} de(cor : Cor) : Ficha
+}
+abstract class Jogador {
+  +cor : Cor
+  +escolher(v : Visao) : int
+  #{abstract} escolherColuna(v : Visao) : int
+}
+class Cpu
+class Humano
+class Visao {
+  +livres : int
+  +situacao : Situacao
+  +vitoriasHumano : int
+  +vitoriasCpu : int
+  +restantes(cor : Cor) : int
+}
+MainActivity --> Jogo
+MainActivity ..|> Observador : Visao
+Arbitro ..|> Observador : Casa
+ProxyPartida ..|> Jogo
+Partida ..|> Jogo
+ProxyPartida "1" *-- "1" Partida
+Partida "1" *-- "1" Arbitro
+Partida "1" *-- "1" Tabuleiro
+Partida --> Visao : publica
+Arbitro --> Tabuleiro : examina
+Tabuleiro "1" *-- "6" Linha
+Tabuleiro "1" *-- "7" Coluna
+Linha "1" *-- "7" Casa
+Coluna "1" -- "6" Casa
+Casa "0..*" --> "1" Ficha
+Cpu --|> Jogador
+Humano --|> Jogador
+MainActivity ..> Jogador
+Jogador ..> Visao
+@enduml

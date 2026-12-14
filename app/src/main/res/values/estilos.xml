@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Órbita 4</string>
+    <style name="Orbita" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#74F3DA</item>
+        <item name="android:windowBackground">#090E1E</item>
+        <item name="android:statusBarColor">#090E1E</item>
+        <item name="android:navigationBarColor">#090E1E</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
