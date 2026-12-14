@@ -2,7 +2,6 @@
 
 Jogo offline para Android, escrito em Java. O humano começa com 21 fichas vermelhas e a CPU responde com 21 fichas azuis. Cada toque escolhe uma coluna. A primeira sequência de quatro ou mais fichas da mesma cor vence. O empate só ocorre se as 42 casas estiverem marcadas e ninguém tiver vencido.
 
-**[Como executar no celular com o IntelliJ e o Fedora](documentacao/EXECUCAO.md)** · [Uso diário](documentacao/EXECUCAO.md#uso-diário) · [Primeira execução](documentacao/EXECUCAO.md#primeira-execução) · [Solução de problemas](documentacao/EXECUCAO.md#diagnóstico-dos-erros-encontrados-no-fedora)
 
 ## Jogar com o APK pronto
 
